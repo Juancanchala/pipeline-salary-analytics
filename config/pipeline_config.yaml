@@ -1,0 +1,28 @@
+project:
+  id: "salary-analytics-pipeline"
+  region: "us-central1"
+  zone: "us-central1-a"
+
+storage:
+  staging_bucket: "us-east1-salary-analytics-c-2fa78a11-bucket"
+  processed_bucket: "salary-pipeline-processed"
+
+dataproc:
+  cluster_name: "salary-processing-cluster"
+  worker_nodes: 0
+  machine_type: "e2-standard-2"
+
+bigquery:
+  dataset_id: "salary_analytics"
+  processed_table: "salary_data_processed"
+
+data:
+  source_url: "https://drive.google.com/uc?id=1au8UsLFS0_gL8ABh7MziYGKrJNs3K3tE"
+  filename: "salary_data.csv"
+
+email:
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  sender_email: "contacto.dlogia@gmail.com"
+  recipient_email: "contacto.dlogia@gmail.com"
+  #app_password: "xxxx"

@@ -1,0 +1,548 @@
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Análisis Salarial - Reporte Ejecutivo</title>
+        <style>
+            body { 
+                font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; 
+                margin: 0; 
+                padding: 0; 
+                background-color: #f8f9fa; 
+                color: #2c3e50;
+                line-height: 1.6;
+            }
+            .container { 
+                max-width: 1200px; 
+                margin: 0 auto; 
+                background: #ffffff; 
+                box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            }
+            .header { 
+                background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); 
+                color: white; 
+                padding: 40px 30px; 
+                text-align: center;
+                border-bottom: 4px solid #3498db;
+            }
+            .header h1 { 
+                margin: 0; 
+                font-size: 2.4em; 
+                font-weight: 300;
+                letter-spacing: -0.5px;
+            }
+            .subtitle { 
+                margin: 15px 0 0 0; 
+                opacity: 0.9; 
+                font-size: 1.1em; 
+                font-weight: 400;
+            }
+            .content { padding: 40px 30px; }
+            
+            /* Executive Summary Cards */
+            .executive-summary { 
+                background: #ecf0f1; 
+                padding: 30px; 
+                margin-bottom: 40px;
+                border-left: 5px solid #2c3e50;
+            }
+            .summary-title { 
+                font-size: 1.4em; 
+                font-weight: 600; 
+                color: #2c3e50; 
+                margin-bottom: 20px;
+            }
+            .metrics-grid { 
+                display: grid; 
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+                gap: 20px; 
+                margin-bottom: 20px;
+            }
+            .metric-card { 
+                background: white; 
+                padding: 25px; 
+                text-align: center;
+                border: 1px solid #bdc3c7;
+                border-radius: 4px;
+            }
+            .metric-value { 
+                font-size: 2.2em; 
+                font-weight: 700; 
+                color: #2c3e50; 
+                margin-bottom: 8px;
+            }
+            .metric-label { 
+                color: #7f8c8d; 
+                font-size: 0.9em; 
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            
+            /* Section Headers */
+            .section-header { 
+                color: #2c3e50; 
+                font-size: 1.6em; 
+                font-weight: 600;
+                margin: 50px 0 25px 0; 
+                padding-bottom: 15px;
+                border-bottom: 2px solid #34495e;
+                display: flex;
+                align-items: center;
+            }
+            .section-number { 
+                background: #2c3e50; 
+                color: white; 
+                width: 35px; 
+                height: 35px; 
+                border-radius: 50%; 
+                display: flex; 
+                align-items: center; 
+                justify-content: center; 
+                margin-right: 15px;
+                font-weight: 700;
+            }
+            
+            /* Professional Tables */
+            table { 
+                width: 100%; 
+                border-collapse: collapse; 
+                margin: 25px 0 40px 0;
+                border: 1px solid #bdc3c7;
+            }
+            th { 
+                background: #34495e; 
+                color: white; 
+                padding: 18px 15px; 
+                text-align: left; 
+                font-weight: 600;
+                font-size: 0.9em;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            td { 
+                padding: 15px; 
+                border-bottom: 1px solid #ecf0f1;
+                vertical-align: middle;
+            }
+            tr:nth-child(even) { background-color: #f8f9fa; }
+            tr:hover { background-color: #e8f4f8; transition: all 0.2s ease; }
+            
+            /* Professional Styling Elements */
+            .rank-badge { 
+                background: #2c3e50; 
+                color: white; 
+                padding: 6px 12px; 
+                border-radius: 3px; 
+                font-weight: 600;
+                font-size: 0.9em;
+            }
+            .salary-amount { 
+                font-weight: 700; 
+                color: #27ae60; 
+                font-size: 1.1em;
+            }
+            .experience-badge { 
+                padding: 5px 10px; 
+                border-radius: 3px; 
+                color: white; 
+                font-size: 0.85em; 
+                font-weight: 600;
+                text-transform: uppercase;
+            }
+            .exp-executive { background: #8e44ad; }
+            .exp-senior { background: #c0392b; }
+            .exp-mid { background: #d68910; }
+            .exp-entry { background: #229954; }
+            
+            /* Highlight Rows */
+            .highlight-maximum { 
+                background: linear-gradient(to right, #d5f4e6, #ffffff) !important;
+                border-left: 4px solid #27ae60;
+            }
+            .highlight-minimum { 
+                background: linear-gradient(to right, #fadbd8, #ffffff) !important;
+                border-left: 4px solid #e74c3c;
+            }
+            
+            /* Executive Insights */
+            .insights-section { 
+                background: #2c3e50; 
+                color: white; 
+                padding: 30px; 
+                margin: 40px 0;
+            }
+            .insights-title { 
+                font-size: 1.4em; 
+                font-weight: 600; 
+                margin-bottom: 20px;
+            }
+            .insights-list { 
+                list-style: none; 
+                padding: 0;
+            }
+            .insights-list li { 
+                padding: 8px 0; 
+                border-left: 3px solid #3498db; 
+                padding-left: 20px; 
+                margin-bottom: 12px;
+            }
+            
+            /* Footer */
+            .footer { 
+                background: #34495e; 
+                color: #bdc3c7; 
+                padding: 30px; 
+                text-align: center;
+                font-size: 0.9em;
+            }
+            .footer-title { 
+                color: white; 
+                font-weight: 600; 
+                margin-bottom: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>ANÁLISIS SALARIAL EJECUTIVO</h1>
+                <p class="subtitle">Pipeline de Datos Corporativo - Resultados Finales</p>
+                <p class="subtitle">Generado el 31/08/2025 03:08 | Airflow + Spark + BigQuery</p>
+            </div>
+            
+            <div class="content">
+                <div class="executive-summary">
+                    <div class="summary-title">RESUMEN EJECUTIVO</div>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-value">147,398</div>
+                            <div class="metric-label">Registros Analizados</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">404</div>
+                            <div class="metric-label">Posiciones Únicas</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">88</div>
+                            <div class="metric-label">Ubicaciones</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">$160,807</div>
+                            <div class="metric-label">Salario Promedio</div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="section-header">
+                    <div class="section-number">1</div>
+                    TOP 10 SALARIOS INDIVIDUALES MÁS ALTOS
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ranking</th>
+                            <th>Posición</th>
+                            <th>Compensación Anual</th>
+                            <th>Nivel</th>
+                            <th>Ubicación</th>
+                            <th>Organización</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        
+                        <tr>
+                            <td><span class="rank-badge">#1</span></td>
+                            <td><strong>AI Architect</strong></td>
+                            <td><span class="salary-amount">$800,000</span></td>
+                            <td><span class="experience-badge exp-mid">Mid-Level</span></td>
+                            <td>CA</td>
+                            <td>M</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#2</span></td>
+                            <td><strong>Software Engineer</strong></td>
+                            <td><span class="salary-amount">$800,000</span></td>
+                            <td><span class="experience-badge exp-senior">Senior</span></td>
+                            <td>US</td>
+                            <td>M</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#3</span></td>
+                            <td><strong>Architect</strong></td>
+                            <td><span class="salary-amount">$800,000</span></td>
+                            <td><span class="experience-badge exp-senior">Senior</span></td>
+                            <td>US</td>
+                            <td>M</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#4</span></td>
+                            <td><strong>Data Engineer</strong></td>
+                            <td><span class="salary-amount">$793,136</span></td>
+                            <td><span class="experience-badge exp-entry">Entry Level</span></td>
+                            <td>AT</td>
+                            <td>M</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#5</span></td>
+                            <td><strong>Data Engineer</strong></td>
+                            <td><span class="salary-amount">$793,136</span></td>
+                            <td><span class="experience-badge exp-entry">Entry Level</span></td>
+                            <td>AT</td>
+                            <td>M</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#6</span></td>
+                            <td><strong>Data Analyst</strong></td>
+                            <td><span class="salary-amount">$774,000</span></td>
+                            <td><span class="experience-badge exp-entry">Entry Level</span></td>
+                            <td>MX</td>
+                            <td>M</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#7</span></td>
+                            <td><strong>Software Engineer</strong></td>
+                            <td><span class="salary-amount">$750,000</span></td>
+                            <td><span class="experience-badge exp-mid">Mid-Level</span></td>
+                            <td>US</td>
+                            <td>M</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#8</span></td>
+                            <td><strong>Analytics Engineer</strong></td>
+                            <td><span class="salary-amount">$750,000</span></td>
+                            <td><span class="experience-badge exp-mid">Mid-Level</span></td>
+                            <td>US</td>
+                            <td>M</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#9</span></td>
+                            <td><strong>Machine Learning Engineer</strong></td>
+                            <td><span class="salary-amount">$750,000</span></td>
+                            <td><span class="experience-badge exp-mid">Mid-Level</span></td>
+                            <td>US</td>
+                            <td>M</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#10</span></td>
+                            <td><strong>Machine Learning Scientist</strong></td>
+                            <td><span class="salary-amount">$750,000</span></td>
+                            <td><span class="experience-badge exp-mid">Mid-Level</span></td>
+                            <td>US</td>
+                            <td>M</td>
+                        </tr>
+            
+                    </tbody>
+                </table>
+        
+                <div class="section-header">
+                    <div class="section-number">2</div>
+                    TOP 10 POSICIONES MEJOR COMPENSADAS (PROMEDIO)
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ranking</th>
+                            <th>Posición</th>
+                            <th>Compensación Promedio</th>
+                            <th>Muestra</th>
+                            <th>Rango Salarial</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        
+                        <tr>
+                            <td><span class="rank-badge">#1</span></td>
+                            <td><strong>Head of Machine Learning</strong></td>
+                            <td><span class="salary-amount">$286,806</span></td>
+                            <td>19 posiciones</td>
+                            <td>$76,309 - $506,000</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#2</span></td>
+                            <td><strong>Director of Product Management</strong></td>
+                            <td><span class="salary-amount">$259,156</span></td>
+                            <td>28 posiciones</td>
+                            <td>$150,380 - $379,300</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#3</span></td>
+                            <td><strong>Engineering Manager</strong></td>
+                            <td><span class="salary-amount">$258,211</span></td>
+                            <td>902 posiciones</td>
+                            <td>$50,000 - $625,000</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#4</span></td>
+                            <td><strong>Enterprise Account Executive</strong></td>
+                            <td><span class="salary-amount">$256,136</span></td>
+                            <td>72 posiciones</td>
+                            <td>$63,157 - $500,000</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#5</span></td>
+                            <td><strong>Commercial Counsel</strong></td>
+                            <td><span class="salary-amount">$249,687</span></td>
+                            <td>16 posiciones</td>
+                            <td>$180,000 - $320,000</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#6</span></td>
+                            <td><strong>Head of AI</strong></td>
+                            <td><span class="salary-amount">$249,560</span></td>
+                            <td>62 posiciones</td>
+                            <td>$113,924 - $432,000</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#7</span></td>
+                            <td><strong>Director of Machine Learning</strong></td>
+                            <td><span class="salary-amount">$246,492</span></td>
+                            <td>38 posiciones</td>
+                            <td>$165,300 - $558,700</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#8</span></td>
+                            <td><strong>Machine Learning Model Engineer</strong></td>
+                            <td><span class="salary-amount">$245,625</span></td>
+                            <td>16 posiciones</td>
+                            <td>$144,000 - $280,000</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#9</span></td>
+                            <td><strong>ML Infrastructure Engineer</strong></td>
+                            <td><span class="salary-amount">$229,300</span></td>
+                            <td>18 posiciones</td>
+                            <td>$120,000 - $643,750</td>
+                        </tr>
+            
+                        <tr>
+                            <td><span class="rank-badge">#10</span></td>
+                            <td><strong>Head of Data</strong></td>
+                            <td><span class="salary-amount">$222,850</span></td>
+                            <td>334 posiciones</td>
+                            <td>$60,000 - $625,000</td>
+                        </tr>
+            
+                    </tbody>
+                </table>
+        
+                <div class="section-header">
+                    <div class="section-number">3</div>
+                    COMPENSACIONES EXTREMAS
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Categoría</th>
+                            <th>Posición</th>
+                            <th>Compensación</th>
+                            <th>Experiencia</th>
+                            <th>Ubicación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        
+                        <tr class="highlight-maximum">
+                            <td><strong>SALARIO MÁXIMO</strong></td>
+                            <td>AI Architect</td>
+                            <td><span class="salary-amount">$800,000</span></td>
+                            <td>MI</td>
+                            <td>CA</td>
+                        </tr>
+            
+                        <tr class="highlight-minimum">
+                            <td><strong>SALARIO MÍNIMO</strong></td>
+                            <td>Software Engineer</td>
+                            <td><span class="salary-amount">$50,000</span></td>
+                            <td>EN</td>
+                            <td>US</td>
+                        </tr>
+            
+                    </tbody>
+                </table>
+        
+                <div class="section-header">
+                    <div class="section-number">4</div>
+                    COMPENSACIÓN POR NIVEL PROFESIONAL
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nivel</th>
+                            <th>Descripción</th>
+                            <th>Compensación Promedio</th>
+                            <th>Muestra Analizada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        
+                        <tr>
+                            <td><strong>EX</strong></td>
+                            <td>Executive Level</td>
+                            <td><span class="salary-amount">$200,471</span></td>
+                            <td>4,163 registros</td>
+                        </tr>
+            
+                        <tr>
+                            <td><strong>SE</strong></td>
+                            <td>Senior Level</td>
+                            <td><span class="salary-amount">$172,658</span></td>
+                            <td>87,491 registros</td>
+                        </tr>
+            
+                        <tr>
+                            <td><strong>MI</strong></td>
+                            <td>Mid Level</td>
+                            <td><span class="salary-amount">$142,301</span></td>
+                            <td>46,128 registros</td>
+                        </tr>
+            
+                        <tr>
+                            <td><strong>EN</strong></td>
+                            <td>Entry Level</td>
+                            <td><span class="salary-amount">$98,962</span></td>
+                            <td>13,663 registros</td>
+                        </tr>
+            
+                    </tbody>
+                </table>
+        
+                <div class="insights-section">
+                    <div class="insights-title">CONCLUSIONES ESTRATÉGICAS</div>
+                    <ul class="insights-list">
+                        <li><strong>Compensación máxima registrada:</strong> $800,000 USD - posición de AI Architect</li>
+                        <li><strong>Posición mejor compensada (promedio):</strong> Head of Machine Learning</li>
+                        <li><strong>Muestra analizada:</strong> 147,398 registros de compensación validados</li>
+                        <li><strong>Pipeline de datos:</strong> Procesamiento automatizado exitoso con Airflow, Spark y BigQuery</li>
+                        <li><strong>Infraestructura:</strong> Cluster Dataproc gestionado eficientemente para optimización de costos</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <div class="footer-title">PIPELINE DE DATOS CORPORATIVO</div>
+                <p>Análisis generado automáticamente | Airflow + Apache Spark + Google BigQuery</p>
+                <p>Infraestructura: Google Cloud Platform | Fecha: 31/08/2025 03:08</p>
+            </div>
+        </div>
+    </body>
+    </html>
+    
